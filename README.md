@@ -16,7 +16,7 @@ The explorer queries static parquet files in the browser with [DuckDB-WASM](http
   R2_ACCOUNT_ID=… R2_BUCKET=… AWS_ACCESS_KEY_ID=… AWS_SECRET_ACCESS_KEY=… pnpm exec tsx scripts/duckdb-runtime.ts upload
   ```
   CI fails until the files for the pinned version are there.
-- **Validation against CalPIP:** open the site with `?page=validation` (locally, http://localhost:5173/?page=validation). It runs the explorer's queries live against the current data (or the preview build, with `&preview`) and compares them with the CalPIP exports in `public/groundtruth/csv_records`.
+- **Validation against CalPIP:** open the site with `?page=validation` (locally, http://localhost:5173/?page=validation). It runs the explorer's queries live against the current data (or the preview build, with `&preview`) and compares them with the CalPIP exports in `public/groundtruth/csv_records`. Before publishing a build, open `?page=validation&preview` and check that nothing new shows as different. It covers 2020, 2022 and 2023; to check a new year, add a CalPIP export for it there and a row in `src/components/Validation.tsx`.
 
 ## env requirements
 ```

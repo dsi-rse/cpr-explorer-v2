@@ -3,6 +3,7 @@ import ReactDOM from "react-dom/client";
 import createTheme from "@mui/material/styles/createTheme";
 import ThemeProvider from "@mui/material/styles/ThemeProvider";
 import Alert from "@mui/material/Alert";
+import Button from "@mui/material/Button";
 import "./index.css";
 import { getDb } from "./utils/db";
 import { page } from "./utils/queryParams";
@@ -97,8 +98,17 @@ loadManifest()
   .catch((e) => {
     console.error(e);
     render(
-      <Alert variant="outlined" severity="error" sx={{ m: 2 }}>
-        Error loading data
+      <Alert
+        variant="outlined"
+        severity="error"
+        sx={{ m: 2 }}
+        action={
+          <Button color="inherit" size="small" onClick={() => location.reload()}>
+            Reload
+          </Button>
+        }
+      >
+        Error loading data. Check your connection and reload the page.
       </Alert>
     );
   });

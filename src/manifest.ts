@@ -15,11 +15,17 @@ export let END_YEAR: number;
 
 export const loadManifest = async () => {
   const file = `${DATA_HOST}/${PREVIEW ? "preview" : "manifest"}.json`;
-  const res = await fetch(file);
-  if (!res.ok) throw new Error(`${file}: HTTP ${res.status}`);
-  const m = await res.json();
+  const get = () =>
+    fetch(file).then((res) => {
+      if (!res.ok) throw new Error(`${file}: HTTP ${res.status}`);
+      return res.json();
+    });
+  // one retry a second later, so a network blip at page load doesn't take the whole page down
+  const m = await get().catch(() => new Promise((wait) => setTimeout(wait, 1000)).then(get));
   // cpr bumps format when the files change shape, so the FE can refuse builds it wasn't written for
   if (m.format !== 1) throw new Error(`data version ${m.version} has format ${m.format}; this explorer reads format 1`);
+  if (typeof m.version !== "string" || !Number.isInteger(m.start_year) || !Number.isInteger(m.end_year))
+    throw new Error(`${file} is missing its version or years`);
   ({ version: VERSION, start_year: START_YEAR, end_year: END_YEAR } = m);
   DATA_URL = `${DATA_HOST}/${VERSION}`;
 };
