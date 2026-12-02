@@ -82,7 +82,13 @@ const render = (node: React.ReactNode) =>
 
 loadManifest()
   // import the page after the manifest: the config modules read the years when they're first evaluated
-  .then(() => (page === "validation" ? import("./components/Validation").then((m) => m.Validation) : import("./App").then((m) => m.default)))
+  .then(() =>
+    page === "validation"
+      ? import("./components/Validation").then((m) => m.Validation)
+      : page === "calpip"
+        ? import("./components/CalpipQuery").then((m) => m.CalpipQuery)
+        : import("./App").then((m) => m.default)
+  )
   .then((Page) =>
     render(
       <>
