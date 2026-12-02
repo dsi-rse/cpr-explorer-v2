@@ -100,8 +100,8 @@ const getStepLogic: (
       sub = useStore.subscribe((state) => {
         const dateRange = state.uiFilters.find((f) => f.label === "Date Range");
         // @ts-ignore
-        const yearIs2021 = dateRange?.value?.[0]?.slice(0, 4) === `${END_YEAR-1}`;
-        if (yearIs2021) {
+        const startsYearBeforeLatest = dateRange?.value?.[0]?.slice(0, 4) === `${END_YEAR-1}`;
+        if (startsYearBeforeLatest) {
           sub();
           setStepIndex((p) => p + 1);
         }
@@ -111,12 +111,12 @@ const getStepLogic: (
       filtersState();
       const dateRange = state.uiFilters.find((f) => f.label === "Date Range");
       // @ts-ignore
-      const yearIs2021 = dateRange?.value?.[0]?.slice(0, 4) === `${END_YEAR-1}`;
-      if (!yearIs2021) {
+      const startsYearBeforeLatest = dateRange?.value?.[0]?.slice(0, 4) === `${END_YEAR-1}`;
+      if (!startsYearBeforeLatest) {
         const newFilter = {
           ...(dateRange as FilterState),
           value: [`${END_YEAR-1}-01`, `${END_YEAR}-12`],
-          valueLabels: [`${END_YEAR-1}-01`, `${END_YEAR}-02`],
+          valueLabels: [`${END_YEAR-1}-01`, `${END_YEAR}-12`],
         };
         sub();
         state.setFilter(newFilter);
@@ -277,8 +277,8 @@ const getSteps: (StepButtons: React.FC, isDesktop: boolean) => Step[] = (
           <Typography variant="body1">
             Next change the date range.{" "}
             {isDesktop
-              ? `Try changing the year to start in 2021.`
-              : `Click next to change the year to start in 2021.`}
+              ? `Try changing the year to start in ${END_YEAR - 1}.`
+              : `Click next to change the year to start in ${END_YEAR - 1}.`}
           </Typography>
           <StepButtons />
         </Box>
