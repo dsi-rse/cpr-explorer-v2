@@ -9,7 +9,8 @@
     "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
     "preview": "pnpm run build && wrangler dev",
     "deploy": "pnpm run build && wrangler deploy",
-    "parity": "tsx --env-file-if-exists=.env scripts/parity.ts"
+    "parity": "tsx --env-file-if-exists=.env scripts/parity.ts",
+    "calpip-check": "tsx --env-file-if-exists=.env scripts/calpip-check.ts"
   },
   "dependencies": {
     "@deck.gl/core": "^9.0.21",
